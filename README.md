@@ -11,13 +11,33 @@ Công cụ hỗ trợ cắt payload MTB Expiros trong các file `.exe`, `.dll`, 
 
 ### Bước 0: Chuẩn bị
 
+TUYỆT ĐỐI KHÔNG CHẠY TOOL CẮT MTB TRÊN WIN ĐANG BỊ NHIỄM VIRUS NÀY. 
+
 Sử dụng USB Boot (nên sử dụng USB Boot đa năng như NHV Boot) hoặc tạo phân vùng Boot ngay trên máy không cần USB để boot (ở đây sẽ hướng dẫn sử dụng qua AVL WinPE Master) tránh khi cắt MTB nó lây lại vào các file .exe. 
 
-Đối với AVL WinPE Master, cách cài như sau:
+Đối với AVL WinPE Master, cách cài như sau nếu bạn chưa có sử dụng bộ cài này (vì bộ này có sẵn KVRT):
 
-- Lên website [này](https://web.avlwinpe.workers.dev/#downloads) để tải xuống file Iso và AVLToolkit, để cùng trong 1 thư mục
-
-TUYỆT ĐỐI KHÔNG CHẠY TOOL CẮT MTB TRÊN WIN ĐANG BỊ NHIỄM VIRUS NÀY. 
+- Lên website [này](https://web.avlwinpe.workers.dev/#downloads) để tải xuống file AVLToolkit.
+- Nếu chưa có bản quyền: Vào tab "Bản quyền & tài khoản", nhấn nút đăng kí để đăng kí tài khoản hoặc đăng nhập nếu đã có tài khoản ở [đây](https://auth.badinh.academy/). Sau đó nhập ở ô "Hoặc nhập Mã kích hoạt / Tên goi nhớ mới" mã AVLWinPE20261210 để kích hoạt 1 năm.
+- Thực hiện tải ISO AVL Toolkit mới nhất: Vào tab "Tải ISO Windows / Win PE", phần "Windows PE ISO", nhấn nút "Tải Win PE ISO", chọn vị trí lưu cùng vị trí với file AVLToolkit.
+- Tới đây:
+  + Nếu bạn lựa chọn cài lên ổ cứng đang cắm trực tiếp trên máy tính/Ổ cài win:
+    - Vào tab "Tạo USB / Multiboot".
+    - Phần "Nạp WinPE vao HDD / SSD cố định (không định dạng)" chọn ổ cứng cần xả.
+    - Sau đó tick vào ô "Giải nén vào thư mục AVLWinPE (mặc định ổ gốc)" nếu như cần giải nén vào ổ có nhiều thư mục mà không muốn vất vả cho việc xoá sau này.
+    - Sau đó nhấn "Nạp WinPE + Menu khởi động".
+    - Chọn "Cố định trong Menu khởi động" nếu cần khởi động nhiều lần hoặc "Chỉ khởi động 1 lần" nếu cần khởi động một lần sau khi tạo.
+    - Nhấn nút Yes để khởi động vào luôn hoặc cancel để bỏ qua.
+    - Để bỏ đi mục khởi động WinPE này thì nhấn nút "Gỡ Menu khởi động"
+    - Nếu muốn vào lại WinPE nhanh thì vào mục "Khởi động WinPE & BootBCD" trong mục "2. Khởi động nhanh 1 lần (Dành cho System BCD máy đang chạy)" rồi nhấn vào nút "Khởi động lại vào WinPE ngay".
+  + Nếu bạn lựa chọn cài lên USB/HDD ngoài:
+    - Sao lưu dữ liệu trong USB trước khi thực hiện
+    - Vào tab "Tạo USB / Multiboot".
+    - Cắm USB/HDD ngoài
+    - Trong phần "Tạo USB / Hộp ổ cứng Khoi dong (UEFI Secure Boot + Legacy BIOS)" thì chọn đúng ổ USB/HDD ngoài cần tạo
+    - Nhấn nút "Nạp WinPE vào ổ USB này".
+    - Nhấn nút Ok để xác nhận các thông báo - đọc kĩ trước khi xác nhận!
+    - Nhấn nút "Không tạo Menu khởi động" trong câu hỏi "Tạo Menu khởi động cho WinPE trên máy này?"
 
 ### Bước 1: Chạy công cụ để cắt MTB
 
@@ -58,6 +78,8 @@ MTB-Expiros-In-Exe-Cleaner.exe --extract_all --quarantine E:\MTB_PE
 ### Bước 2: Quét Virus
 
 Sử dụng công cụ sau: [Kaspersky](https://devbuilds.s.kaspersky-labs.com/devbuilds/KVRT/latest/full/KVRT.exe
+
+Trong AVL WinPE, bạn vào phần mềm AVL Support, chọn phần Antivirus, chọn "KVRT" để khởi chạy công cụ này luôn.
 
 Lưu ý: Nhấn Change Settings, tick full (chứ không phải tick 1 phần) phần System Drive và All volumes. 
 Nếu không chạy được, tạm thời thực hiện reboot vào Windows chính.
